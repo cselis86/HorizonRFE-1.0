@@ -5,7 +5,7 @@ import com.vaadin.flow.theme.Theme;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.horizon", "com.horizonrent"})
 @Theme("default")
 public class Application implements AppShellConfigurator {
 

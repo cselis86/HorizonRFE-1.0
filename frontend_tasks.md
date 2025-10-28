@@ -43,3 +43,96 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 *   **Implement a way to include the JWT token in all requests to the backend.** This can be done by creating a custom `RestTemplate` interceptor or by using a library that handles this automatically.
 *   **Implement a logout functionality.** This should remove the JWT token from the local storage and redirect the user to the login page.
 *   **Handle token expiration.** Implement a mechanism to detect when the JWT token has expired and prompt the user to log in again.
+
+# Frontend Tasks for Property Listing Feature
+
+## TICKET-038: Create Property List Frontend View
+**Description:** Implement the property listing page with grid/list view, search, and filtering capabilities.
+**Tasks:**
+- Create PropertyListView with @Route("/properties")
+- Design property card component
+- Implement grid layout (responsive)
+- Add pagination controls
+- Implement loading state
+- Add empty state (no results)
+- Make view accessible without authentication
+- Add navigation to property details
+- Implement responsive design (mobile-friendly)
+- Write frontend tests
+
+## TICKET-039: Create Property Detail Frontend View
+**Description:** Implement the property detail page showing complete information about a single property.
+**Tasks:**
+- Create PropertyDetailView with @Route("/properties/:id")
+- Design detail page layout
+- Implement image gallery/carousel
+- Display all property information
+- Add amenities list
+- Show property location (address)
+- Add "Apply" button (placeholder for future)
+- Add back navigation to list
+- Handle property not found (404)
+- Implement responsive design
+- Write frontend tests
+
+## TICKET-040: Implement Property Search and Filter Logic
+**Description:** Add search and filtering functionality to the property list view with real-time updates.
+**Tasks:**
+- Implement search by keyword functionality
+- Add filter by city/state
+- Add price range filter (min/max sliders)
+- Add bedrooms filter
+- Add property type filter
+- Add amenities filter (checkboxes)
+- Implement "Clear Filters" button
+- Update URL with search/filter parameters
+- Persist filters in component state (memory only)
+- Add filter count badge
+- Write tests for search/filter logic
+
+## TICKET-041: Add Property API Service to Frontend
+**Description:** Create frontend service to communicate with property-related backend endpoints.
+**Tasks:**
+- Create PropertyApiService class
+- Implement getAllProperties method
+- Implement getPropertyById method
+- Implement searchProperties method
+- Add error handling for API calls
+- Add request/response mapping
+- Handle pagination parameters
+- Write unit tests with mocked HTTP responses
+
+## TICKET-042: Update Navigation to Include Properties Link
+**Description:** Add "Browse Properties" link to main navigation menu.
+**Tasks:**
+- Update navigation component
+- Add "Properties" link to menu
+- Make link accessible to all users (authenticated and public)
+- Highlight active route when on properties page
+- Ensure mobile navigation includes properties link
+- Update any breadcrumbs if applicable
+
+## TICKET-043: Property List Performance Optimization
+**Description:** Optimize property list loading and rendering performance.
+**Tasks:**
+- Implement lazy loading for property images
+- Add image placeholders while loading
+- Optimize property card rendering
+- Implement virtual scrolling for large lists (if needed)
+- Cache API responses in memory (short TTL)
+- Optimize search/filter performance
+- Add performance monitoring
+- Profile and optimize slow operations
+
+## TICKET-044: Write Integration Tests for Property Feature (Frontend part)
+**Description:** Comprehensive integration tests for the complete property listing feature.
+**Tasks:**
+- Write frontend integration tests
+- Test user flows (browse → filter → view details)
+- Test error handling scenarios
+
+## TICKET-045: Create Property Documentation (Frontend part)
+**Description:** Document the property listing feature for developers and users.
+**Tasks:**
+- Create user guide for browsing properties
+- Document search and filter capabilities
