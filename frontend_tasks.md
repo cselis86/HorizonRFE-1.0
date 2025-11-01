@@ -102,7 +102,7 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 - Handle pagination parameters
 - Write unit tests with mocked HTTP responses
 
-## TICKET-042: Update Navigation to Include Properties Link
+## TICKET-042: Update Navigation to Include Properties Link ✓
 **Description:** Add "Browse Properties" link to main navigation menu.
 **Tasks:**
 - Update navigation component

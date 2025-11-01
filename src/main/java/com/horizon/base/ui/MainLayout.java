@@ -11,6 +11,7 @@ import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.router.Layout;
 import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
+import com.horizon.view.PropertyListView; // Import PropertyListView
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 
@@ -37,6 +38,8 @@ public final class MainLayout extends AppLayout {
     private SideNav createSideNav() {
         var nav = new SideNav();
         nav.addClassNames(Margin.Horizontal.MEDIUM);
+        // Add Properties link
+        nav.addItem(new SideNavItem("Properties", PropertyListView.class, VaadinIcon.HOME.create()));
         MenuConfiguration.getMenuEntries().forEach(entry -> nav.addItem(createSideNavItem(entry)));
         return nav;
     }
