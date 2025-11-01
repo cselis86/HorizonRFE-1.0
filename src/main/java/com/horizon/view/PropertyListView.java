@@ -10,8 +10,9 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.horizon.base.ui.MainLayout; // Import MainLayout
 
-@Route("properties")
+@Route(value = "properties", layout = MainLayout.class) // Add layout
 @PageTitle("Browse Properties | Horizon Rent")
 @CssImport("./themes/default/views/property-list-view.css")
 public class PropertyListView extends VerticalLayout {

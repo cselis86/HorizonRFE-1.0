@@ -17,8 +17,9 @@ import com.vaadin.flow.router.BeforeEvent;
 import com.vaadin.flow.router.HasUrlParameter;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.horizon.base.ui.MainLayout; // Import MainLayout
 
-@Route("properties/:propertyId")
+@Route(value = "properties/:propertyId", layout = MainLayout.class) // Add layout
 @PageTitle("Property Details | Horizon Rent")
 @CssImport("./themes/default/views/property-detail-view.css")
 public class PropertyDetailView extends VerticalLayout implements HasUrlParameter<Long> {

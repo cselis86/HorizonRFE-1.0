@@ -1,6 +1,6 @@
 package com.horizon.view.home;
 
-import com.horizon.view.MainLayout;
+import com.horizon.base.ui.MainLayout; // Correct import
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
