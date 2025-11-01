@@ -1,7 +1,11 @@
 package com.horizonrent.frontend.service;
 
 import com.horizonrent.frontend.dto.PagedPropertyResponse;
+import com.horizonrent.frontend.dto.PropertyDetailResponse;
+import com.horizonrent.frontend.dto.PropertyListResponse;
+import com.horizonrent.frontend.dto.PropertySearchRequest;
 import com.horizonrent.frontend.exception.ApiException;
+import com.horizonrent.frontend.exception.PropertyNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -9,6 +13,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 @Service
 public class PropertyApiService {
@@ -52,6 +60,64 @@ public class PropertyApiService {
         } catch (Exception e) {
             logger.error("Error fetching properties", e);
             throw new ApiException("Network error while fetching properties", e);
+        }
+    }
+
+    public PropertyDetailResponse getPropertyById(Long id) {
+        logger.info("Fetching property with id: {}", id);
+        try {
+            String url = baseUrl + "/" + id;
+            PropertyDetailResponse response = restTemplate.getForObject(url, PropertyDetailResponse.class);
+            logger.info("Retrieved property with id: {}", id);
+            return response;
+        } catch (HttpClientErrorException e) {
+            if (e.getStatusCode() == org.springframework.http.HttpStatus.NOT_FOUND) {
+                logger.error("Property with id {} not found", id, e);
+                throw new PropertyNotFoundException("Property not found: " + id, e);
+            }
+            logger.error("Error fetching property with id: {}", id, e);
+            throw new ApiException("Network error while fetching property with id: " + id, e);
+        } catch (Exception e) {
+            logger.error("Unexpected error fetching property with id: {}", id, e);
+            throw new ApiException("Unexpected error while fetching property with id: " + id, e);
+        }
+    }
+
+    public PagedPropertyResponse searchProperties(PropertySearchRequest request, int page, int size) {
+        logger.info("Searching properties with criteria: {}", request);
+        try {
+            String url = UriComponentsBuilder.fromHttpUrl(baseUrl + "/search")
+                    .queryParam("page", page)
+                    .queryParam("size", size)
+                    .toUriString();
+
+            PagedPropertyResponse response = restTemplate.postForObject(url, request, PagedPropertyResponse.class);
+            logger.info("Retrieved {} properties from search", response != null ? response.getContent().size() : 0);
+            return response;
+        } catch (Exception e) {
+            logger.error("Error searching properties", e);
+            throw new ApiException("Network error while searching properties", e);
+        }
+    }
+
+    public List<PropertyListResponse> getFeaturedProperties(int limit) {
+        logger.info("Fetching featured properties with limit: {}", limit);
+        try {
+            String url = UriComponentsBuilder.fromHttpUrl(baseUrl + "/featured")
+                    .queryParam("limit", limit)
+                    .toUriString();
+
+            PropertyListResponse[] response = restTemplate.getForObject(url, PropertyListResponse[].class);
+
+            if (response == null) {
+                return Collections.emptyList();
+            }
+
+            logger.info("Retrieved {} featured properties", response.length);
+            return Arrays.asList(response);
+        } catch (Exception e) {
+            logger.error("Error fetching featured properties", e);
+            throw new ApiException("Network error while fetching featured properties", e);
         }
     }
 }
