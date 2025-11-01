@@ -36,7 +36,7 @@ public class PropertyCard extends VerticalLayout {
         add(image, title, location, price, details);
 
         addClickListener(e -> {
-            UI.getCurrent().navigate("properties/" + property.getId());
+            UI.getCurrent().navigate("property/" + property.getId()); // Changed route
         });
     }
 }

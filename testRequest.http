@@ -10,6 +10,49 @@ Content-Type: application/json
 
 ###
 
+POST http://localhost:8080/auth/login
+
+#HTTP/1.1 200
+#Vary: Origin
+#Vary: Access-Control-Request-Method
+#Vary: Access-Control-Request-Headers
+#X-Content-Type-Options: nosniff
+#X-XSS-Protection: 0
+#Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+#Pragma: no-cache
+#Expires: 0
+#X-Frame-Options: DENY
+#Content-Type: application/json
+#Transfer-Encoding: chunked
+#Date: Sat, 01 Nov 2025 01:38:16 GMT
+#
+#{
+#  "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZXYiLCJpYXQiOjE3NjE5NjEwOTYsImV4cCI6MTc2MTk5NzA5Nn0.H2ppop5uW-D2KFUAWV5LPOjJr-HpxPgBnYrtCxbZ3jg"
+#}
+#Response file saved.
+#> 2025-11-01T033816.200.json
+#
+#Response code: 200; Time: 487ms (487 ms); Content length: 140 bytes (140 B)
 
 
-###
+
+
+### Get all properties
+GET http://localhost:8080/api/properties?page=0&size=5&sortBy=createdAt&sortOrder=desc
+
+### Get property by ID
+GET http://localhost:8080/api/properties/2
+
+### Search properties
+POST http://localhost:8080/api/properties/search?page=0&size=5
+Content-Type: application/json
+
+{
+  "city": "Austin",
+  "minPrice": 1000,
+  "maxPrice": 3000,
+  "minBedrooms": 2
+}
+
+### Get featured properties
+GET http://localhost:8080/api/properties/featured?limit=3
