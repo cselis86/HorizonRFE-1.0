@@ -1,0 +1,44 @@
+.property-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1em;
+    padding: 1em;
+}
+
+.property-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1em;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.property-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.property-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 0.5em;
+}
+
+.property-location {
+    color: #555;
+}
+
+.property-price {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 0.5em;
+}
+
+.property-details {
+    display: flex;
+    gap: 1em;
+    margin-top: 0.5em;
+    color: #777;
+}

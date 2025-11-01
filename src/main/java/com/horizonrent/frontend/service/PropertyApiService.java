@@ -9,6 +9,9 @@ import com.horizonrent.frontend.exception.PropertyNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
@@ -33,7 +36,7 @@ public class PropertyApiService {
         this.baseUrl = backendUrl + "/api/properties";
     }
 
-    public PagedPropertyResponse getAllProperties(
+    public PagedPropertyResponse<PropertyListResponse> getAllProperties(
             int page, int size, String sortBy, String sortOrder) {
 
         logger.info("Fetching properties - page: {}, size: {}", page, size);
@@ -46,8 +49,13 @@ public class PropertyApiService {
                     .queryParam("sortOrder", sortOrder)
                     .toUriString();
 
-            PagedPropertyResponse response = restTemplate.getForObject(
-                    url, PagedPropertyResponse.class);
+            ResponseEntity<PagedPropertyResponse<PropertyListResponse>> responseEntity = restTemplate.exchange(
+                    url,
+                    HttpMethod.GET,
+                    null,
+                    new ParameterizedTypeReference<PagedPropertyResponse<PropertyListResponse>>() {});
+
+            PagedPropertyResponse<PropertyListResponse> response = responseEntity.getBody();
 
             logger.info("Retrieved {} properties",
                     response != null ? response.getContent().size() : 0);
@@ -83,7 +91,7 @@ public class PropertyApiService {
         }
     }
 
-    public PagedPropertyResponse searchProperties(PropertySearchRequest request, int page, int size) {
+    public PagedPropertyResponse<PropertyListResponse> searchProperties(PropertySearchRequest request, int page, int size) {
         logger.info("Searching properties with criteria: {}", request);
         try {
             String url = UriComponentsBuilder.fromHttpUrl(baseUrl + "/search")
@@ -91,7 +99,14 @@ public class PropertyApiService {
                     .queryParam("size", size)
                     .toUriString();
 
-            PagedPropertyResponse response = restTemplate.postForObject(url, request, PagedPropertyResponse.class);
+            ResponseEntity<PagedPropertyResponse<PropertyListResponse>> responseEntity = restTemplate.exchange(
+                    url,
+                    HttpMethod.POST,
+                    new org.springframework.http.HttpEntity<>(request),
+                    new ParameterizedTypeReference<PagedPropertyResponse<PropertyListResponse>>() {});
+
+            PagedPropertyResponse<PropertyListResponse> response = responseEntity.getBody();
+
             logger.info("Retrieved {} properties from search", response != null ? response.getContent().size() : 0);
             return response;
         } catch (Exception e) {

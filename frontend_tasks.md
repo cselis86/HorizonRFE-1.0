@@ -46,7 +46,7 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 
 # Frontend Tasks for Property Listing Feature
 
-## TICKET-038: Create Property List Frontend View
+## TICKET-038: Create Property List Frontend View ✓
 **Description:** Implement the property listing page with grid/list view, search, and filtering capabilities.
 **Tasks:**
 - Create PropertyListView with @Route("/properties")
