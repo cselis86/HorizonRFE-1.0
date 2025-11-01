@@ -90,7 +90,7 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 - Add filter count badge
 - Write tests for search/filter logic
 
-## TICKET-041: Add Property API Service to Frontend
+## TICKET-041: Add Property API Service to Frontend ✓
 **Description:** Create frontend service to communicate with property-related backend endpoints.
 **Tasks:**
 - Create PropertyApiService class
