@@ -9,7 +9,6 @@ import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.H2;
-import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -61,16 +60,6 @@ public class PropertyDetailView extends VerticalLayout implements HasUrlParamete
         // Back button
         Button backButton = new Button("Back to List", e -> UI.getCurrent().navigate("properties"));
         content.add(backButton);
-
-        // Image Gallery
-        HorizontalLayout imageGallery = new HorizontalLayout();
-        imageGallery.addClassName("image-gallery");
-        property.getImages().forEach(image -> {
-            Image img = new Image(image.getUrl(), image.getDescription());
-            img.addClassName("property-detail-image");
-            imageGallery.add(img);
-        });
-        content.add(imageGallery);
 
         // Property Header
         content.add(new H1(property.getTitle()));

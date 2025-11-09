@@ -46,7 +46,6 @@ public class PropertyListViewTest {
             p.setBedrooms(3);
             p.setBathrooms(2);
             p.setSquareFeet(1200);
-            p.setPrimaryImageUrl("");
             properties.add(p);
         }
         response.setContent(properties);

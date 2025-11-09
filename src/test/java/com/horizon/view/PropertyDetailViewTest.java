@@ -1,12 +1,11 @@
 package com.horizon.view;
 
-import com.horizonrent.frontend.dto.Address;
-import com.horizonrent.frontend.dto.Amenity;
 import com.horizonrent.frontend.dto.PropertyDetailResponse;
-import com.horizonrent.frontend.dto.PropertyImage;
-import com.horizonrent.frontend.dto.PropertyStatus;
-import com.horizonrent.frontend.dto.PropertyType;
 import com.horizonrent.frontend.exception.PropertyNotFoundException;
+import com.horizonrent.frontend.model.Address;
+import com.horizonrent.frontend.model.Amenity;
+import com.horizonrent.frontend.model.PropertyStatus;
+import com.horizonrent.frontend.model.PropertyType;
 import com.horizonrent.frontend.service.PropertyApiService;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
@@ -61,14 +60,6 @@ public class PropertyDetailViewTest {
         address.setZipCode("12345");
         address.setCountry("Testland");
         property.setAddress(address);
-
-        PropertyImage image1 = new PropertyImage();
-        image1.setUrl("http://example.com/image1.jpg");
-        image1.setDescription("Image 1");
-        PropertyImage image2 = new PropertyImage();
-        image2.setUrl("http://example.com/image2.jpg");
-        image2.setDescription("Image 2");
-        property.setImages(Arrays.asList(image1, image2));
 
         Amenity amenity1 = new Amenity();
         amenity1.setName("Pool");

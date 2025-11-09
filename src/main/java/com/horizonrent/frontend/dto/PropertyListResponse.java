@@ -1,6 +1,7 @@
 package com.horizonrent.frontend.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.horizonrent.frontend.model.PropertyType;
 import java.math.BigDecimal;
 
 public class PropertyListResponse {
@@ -16,10 +17,7 @@ public class PropertyListResponse {
     private Integer squareFeet;
 
     @JsonProperty("propertyType")
-    private String propertyType;
-
-    @JsonProperty("primaryImageUrl")
-    private String primaryImageUrl;
+    private PropertyType propertyType;
 
     private String status;
 
@@ -89,20 +87,12 @@ public class PropertyListResponse {
         this.squareFeet = squareFeet;
     }
 
-    public String getPropertyType() {
+    public PropertyType getPropertyType() {
         return propertyType;
     }
 
-    public void setPropertyType(String propertyType) {
+    public void setPropertyType(PropertyType propertyType) {
         this.propertyType = propertyType;
-    }
-
-    public String getPrimaryImageUrl() {
-        return primaryImageUrl;
-    }
-
-    public void setPrimaryImageUrl(String primaryImageUrl) {
-        this.primaryImageUrl = primaryImageUrl;
     }
 
     public String getStatus() {

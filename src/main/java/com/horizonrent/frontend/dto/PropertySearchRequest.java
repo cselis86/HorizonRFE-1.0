@@ -1,5 +1,6 @@
 package com.horizonrent.frontend.dto;
 
+import com.horizonrent.frontend.model.PropertyType;
 import lombok.Data;
 import java.math.BigDecimal;
 import java.util.List;
