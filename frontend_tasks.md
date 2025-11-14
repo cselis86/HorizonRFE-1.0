@@ -51,6 +51,7 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 **Tasks:**
 - Create PropertyListView with @Route("/properties")
 - Design property card component
+- **Removed image display from property cards**
 - Implement grid layout (responsive)
 - Add pagination controls
 - Implement loading state
@@ -65,7 +66,7 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 **Tasks:**
 - Create PropertyDetailView with @Route("/properties/:id")
 - Design detail page layout
-- Implement image gallery/carousel
+- **Removed image gallery/carousel**
 - Display all property information
 - Add amenities list
 - Show property location (address)
