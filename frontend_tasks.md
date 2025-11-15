@@ -44,14 +44,14 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 *   **Implement a logout functionality.** This should remove the JWT token from the local storage and redirect the user to the login page.
 - **Handle token expiration.** Implement a mechanism to detect when the JWT token has expired and prompt the user to log in again.
 
-## TICKET-050: Add Owners and Seekers Menu Options
+## TICKET-050: Add Owners and Seekers Menu Options - **COMPLETED**
 **Description:** Add menu options for "Owners" and "Seekers" to the main navigation.
 **Tasks:**
 - Add "Owners" and "Seekers" to the main navigation menu.
 - These options should only be visible to authenticated users.
 - Create placeholder views for "Owners" and "Seekers".
 
-## TICKET-051: Implement Owners View
+## TICKET-051: Implement Owners View - **COMPLETED**
 **Description:** Create a view to display a list of property owners.
 **Tasks:**
 - Create an `OwnersView` that displays a grid of `PropertyOwner` objects.
