@@ -1,17 +1,17 @@
 package com.horizon.base.ui;
 
+import com.horizon.view.OwnersView;
+import com.horizon.view.SeekersView;
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
-import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.Scroller;
 import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
-import com.vaadin.flow.router.Layout;
-import com.vaadin.flow.server.menu.MenuConfiguration;
-import com.vaadin.flow.server.menu.MenuEntry;
-import com.horizon.view.PropertyListView; // Import PropertyListView
+import com.vaadin.flow.server.VaadinService;
+import com.horizon.view.PropertyListView;
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 
@@ -38,17 +38,24 @@ public final class MainLayout extends AppLayout {
     private SideNav createSideNav() {
         var nav = new SideNav();
         nav.addClassNames(Margin.Horizontal.MEDIUM);
+
         // Add Properties link
         nav.addItem(new SideNavItem("Properties", PropertyListView.class, VaadinIcon.HOME.create()));
-        MenuConfiguration.getMenuEntries().forEach(entry -> nav.addItem(createSideNavItem(entry)));
-        return nav;
-    }
 
-    private SideNavItem createSideNavItem(MenuEntry menuEntry) {
-        if (menuEntry.icon() != null) {
-            return new SideNavItem(menuEntry.title(), menuEntry.path(), new Icon(menuEntry.icon()));
-        } else {
-            return new SideNavItem(menuEntry.title(), menuEntry.path());
-        }
+        nav.addItem(new SideNavItem("Owners", OwnersView.class, VaadinIcon.USER.create()));
+        nav.addItem(new SideNavItem("Seekers", SeekersView.class, VaadinIcon.USER.create()));
+
+        SideNavItem logoutItem = new SideNavItem("");
+        logoutItem.setPrefixComponent(VaadinIcon.SIGN_OUT.create());
+        logoutItem.setLabel("Logout");
+        logoutItem.getElement().addEventListener("click", e -> {
+            UI.getCurrent().getPage().executeJs("localStorage.removeItem('jwt_token');");
+            VaadinService.getCurrentRequest().getWrappedSession().invalidate();
+            UI.getCurrent().navigate("/login");
+        });
+
+        nav.addItem(logoutItem);
+
+        return nav;
     }
 }
