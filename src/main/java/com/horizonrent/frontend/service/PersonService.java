@@ -24,4 +24,20 @@ public class PersonService {
         PropertyOwnerDTO[] owners = restTemplate.getForObject(url, PropertyOwnerDTO[].class);
         return Arrays.asList(owners);
     }
+
+    public PropertyOwnerDTO createOwner(PropertyOwnerDTO ownerDTO) {
+        String url = backendUrl + "/api/owners";
+        return restTemplate.postForObject(url, ownerDTO, PropertyOwnerDTO.class);
+    }
+
+    public PropertyOwnerDTO updateOwner(String id, PropertyOwnerDTO ownerDTO) {
+        String url = backendUrl + "/api/owners/" + id;
+        restTemplate.put(url, ownerDTO);
+        return ownerDTO;
+    }
+
+    public void deleteOwner(String id) {
+        String url = backendUrl + "/api/owners/" + id;
+        restTemplate.delete(url);
+    }
 }
