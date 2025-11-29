@@ -58,7 +58,7 @@ This document outlines the tasks performed to integrate the `horizon-rent-ui` fr
 - Implement a service to fetch owners from the backend.
 - Add basic CRUD functionality (Create, Read, Update, Delete) for owners.
 
-## TICKET-052: Implement Seekers View
+## TICKET-052: Implement Seekers View - **COMPLETED**
 **Description:** Create a view to display a list of property seekers.
 **Tasks:**
 - Create a `SeekersView` that displays a grid of `PropertySeeker` objects.

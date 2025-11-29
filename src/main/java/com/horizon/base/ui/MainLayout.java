@@ -1,6 +1,7 @@
 package com.horizon.base.ui;
 
 import com.horizon.view.OwnersView;
+import com.horizon.view.SeekersView;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.html.Div;
@@ -42,7 +43,7 @@ public final class MainLayout extends AppLayout {
         nav.addItem(new SideNavItem("Properties", PropertyListView.class, VaadinIcon.HOME.create()));
 
         nav.addItem(new SideNavItem("Owners", OwnersView.class, VaadinIcon.USER.create()));
-//        nav.addItem(new SideNavItem("Seekers", SeekersView.class, VaadinIcon.USER.create()));
+        nav.addItem(new SideNavItem("Seekers", SeekersView.class, VaadinIcon.USER.create()));
 
         SideNavItem logoutItem = new SideNavItem("");
         logoutItem.setPrefixComponent(VaadinIcon.SIGN_OUT.create());
