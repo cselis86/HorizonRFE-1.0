@@ -10,4 +10,8 @@ import lombok.NoArgsConstructor;
 public class Amenity {
     private Long id;
     private String name;
+
+    public Amenity(String name) {
+        this.name = name;
+    }
 }

@@ -3,6 +3,7 @@ package com.horizonrent.frontend.service;
 import com.horizonrent.frontend.dto.PagedPropertyResponse;
 import com.horizonrent.frontend.dto.PropertyDetailResponse;
 import com.horizonrent.frontend.dto.PropertyListResponse;
+import com.horizonrent.frontend.dto.PropertyRequest;
 import com.horizonrent.frontend.dto.PropertySearchRequest;
 import com.horizonrent.frontend.exception.ApiException;
 import com.horizonrent.frontend.exception.PropertyNotFoundException;
@@ -133,6 +134,26 @@ public class PropertyApiService {
         } catch (Exception e) {
             logger.error("Error fetching featured properties", e);
             throw new ApiException("Network error while fetching featured properties", e);
+        }
+    }
+
+    public PropertyDetailResponse createProperty(PropertyRequest propertyRequest) {
+        logger.info("Creating new property: {}", propertyRequest.getTitle());
+        try {
+            ResponseEntity<PropertyDetailResponse> responseEntity = restTemplate.postForEntity(
+                    baseUrl,
+                    propertyRequest,
+                    PropertyDetailResponse.class);
+            
+            PropertyDetailResponse createdProperty = responseEntity.getBody();
+            logger.info("Property created successfully with id: {}", createdProperty != null ? createdProperty.getId() : "N/A");
+            return createdProperty;
+        } catch (HttpClientErrorException e) {
+            logger.error("Error creating property: {} - {}", e.getStatusCode(), e.getResponseBodyAsString(), e);
+            throw new ApiException("Error creating property: " + e.getResponseBodyAsString(), e);
+        } catch (Exception e) {
+            logger.error("Unexpected error creating property", e);
+            throw new ApiException("Unexpected error while creating property", e);
         }
     }
 }

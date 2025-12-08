@@ -12,6 +12,7 @@ import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.server.VaadinService;
 import com.horizon.view.PropertyListView;
+import com.horizon.view.PropertyFormView;
 
 import static com.vaadin.flow.theme.lumo.LumoUtility.*;
 
@@ -41,6 +42,7 @@ public final class MainLayout extends AppLayout {
 
         // Add Properties link
         nav.addItem(new SideNavItem("Properties", PropertyListView.class, VaadinIcon.HOME.create()));
+        nav.addItem(new SideNavItem("Create Property", PropertyFormView.class, VaadinIcon.PLUS.create()));
 
         nav.addItem(new SideNavItem("Owners", OwnersView.class, VaadinIcon.USER.create()));
         nav.addItem(new SideNavItem("Seekers", SeekersView.class, VaadinIcon.USER.create()));
