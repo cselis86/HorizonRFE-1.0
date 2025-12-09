@@ -29,4 +29,5 @@ public class PropertyDetailResponse {
     private List<Amenity> amenities;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String ownerId;
 }

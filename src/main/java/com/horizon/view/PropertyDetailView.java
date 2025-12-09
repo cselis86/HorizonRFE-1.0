@@ -93,11 +93,15 @@ public class PropertyDetailView extends VerticalLayout implements HasUrlParamete
         content.add(new Span(property.getAddress().getStreet()));
         content.add(new Span(property.getAddress().getCity() + ", " + property.getAddress().getState() + " " + property.getAddress().getZipCode()));
         content.add(new Span(property.getAddress().getCountry()));
+        content.add(new H2("Owner ID"));
+        content.add(new Span("ID: " + property.getOwnerId()));
 
         // Apply Button
         Button applyButton = new Button("Apply Now (Coming Soon)");
         applyButton.setEnabled(false);
-        content.add(applyButton);
+        Div buttonContainer = new Div(applyButton);
+        buttonContainer.addClassName("apply-button-container");
+        content.add(buttonContainer);
     }
 
     private void showNotFoundError() {
